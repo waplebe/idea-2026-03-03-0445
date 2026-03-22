@@ -1,3 +1,4 @@
+```markdown
 # Simple Task Manager API
 
 **Description:**
@@ -107,3 +108,4 @@ A task manager is a fundamental tool for productivity. This API provides a found
 **License:**
 
 MIT License
+```

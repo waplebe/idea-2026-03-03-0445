@@ -1,3 +1,4 @@
+```javascript
 document.addEventListener('DOMContentLoaded', function() {
     const addTaskBtn = document.getElementById('addTaskBtn');
     const taskList = document.getElementById('taskList');
@@ -120,3 +121,4 @@ function deleteTask(id) {
     })
     .catch(error => console.error('Error deleting task:', error));
 }
+```
