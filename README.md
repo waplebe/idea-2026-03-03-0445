@@ -104,6 +104,10 @@ A task manager is a fundamental tool for productivity. This API provides a found
 *   **Frontend Enhancements:**  Improved the frontend user interface to provide a more user-friendly experience.  Added styling for better visual appeal.
 *   **Database Migrations:** Implemented database migrations to manage changes to the database schema.
 *   **Code Structure:** Improved the code structure to make it more modular and maintainable.
+*   **Environment Variable Handling:** Added a check for the DATABASE_URL environment variable and defaults to SQLite if not set. This makes the application more portable.
+*   **Data Serialization:** Added `to_dict()` method to the `Task` model for easier JSON serialization.
+*   **Before First Request:** Added a `before_first_request` decorator to create the database tables if they don't exist.
+*   **Comprehensive Testing:** Added tests for all API endpoints, including error handling and edge cases.
 
 **License:**
 

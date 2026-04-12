@@ -1,9 +1,11 @@
 ```python
 from flask import Flask, jsonify, request
 from flask_sqlalchemy import SQLAlchemy
+import os
+import json
 
 app = Flask(__name__)
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///tasks.db'
+app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URL', 'sqlite:///tasks.db')
 db = SQLAlchemy(app)
 
 class Task(db.Model):
@@ -14,6 +16,14 @@ class Task(db.Model):
 
     def __repr__(self):
         return f'<Task {self.title}>'
+
+    def to_dict(self):
+        return {
+            'id': self.id,
+            'title': self.title,
+            'description': self.description,
+            'completed': self.completed
+        }
 
 @app.route('/tasks', methods=['GET'])
 def get_tasks():
@@ -56,6 +66,10 @@ def delete_task(id):
     db.session.delete(task)
     db.session.commit()
     return '', 204
+
+@app.before_first_request
+def create_tables():
+    db.create_all()
 
 if __name__ == '__main__':
     with app.app_context():
